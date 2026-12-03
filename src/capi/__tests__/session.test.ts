@@ -72,15 +72,15 @@ describe('barre des menus', () => {
 describe('saisie et validation', () => {
   it('valide un dialogue frappé directement', async () => {
     const { s, touche, frappe, reponse } = poste();
-    frappe('aa jze 423755');
-    expect(s.saisie).toBe('AA JZE 423755');
+    frappe('aa jze 423756');
+    expect(s.saisie).toBe('AA JZE 423756');
     touche('Enter');
     expect(s.attente).toBe(true);
     touche('x'); // clavier suspendu pendant l'attente de la réponse
     await reponse();
     expect(s.attente).toBe(false);
     expect(s.saisie).toBe('');
-    expect(s.precedent).toBe('AA JZE 423755');
+    expect(s.precedent).toBe('AA JZE 423756');
     expect(s.alarmes).toHaveLength(0);
   });
 
@@ -111,17 +111,17 @@ describe('saisie et validation', () => {
 
   it('conserve le dialogue après une alarme de niveau 1', async () => {
     const { s, touche, frappe, reponse } = poste();
-    frappe('AA XXX 423755');
+    frappe('AA XXX 423756');
     touche('Enter');
     await reponse();
     expect(s.alarmes[0]).toMatchObject({ n: 2, niveau: 1 });
     touche('F6');
-    expect(s.saisie).toBe('AA XXX 423755');
+    expect(s.saisie).toBe('AA XXX 423756');
   });
 
   it('perd la préparation passé 60 secondes', () => {
     const { l, s, touche, frappe } = poste();
-    frappe('AA JZE 423755');
+    frappe('AA JZE 423756');
     touche('Enter', REEL + 61_000);
     expect(s.alarmes[0].n).toBe(17);
     expect(l.cantons.every((c) => c.trains.length === 0)).toBe(true);

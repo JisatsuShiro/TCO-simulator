@@ -134,7 +134,7 @@ function pariteCorrecte(numero: string, vers: Sens): boolean {
   const chiffre = [...numero].reverse().find((c) => c >= '0' && c <= '9');
   if (chiffre == null) return false;
   const impair = Number(chiffre) % 2 === 1;
-  return vers === 'droite' ? impair : !impair;
+  return vers === 'droite' ? !impair : impair;
 }
 
 function code(i: number): string {

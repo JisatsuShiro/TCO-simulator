@@ -20,8 +20,8 @@ export interface PosteDef {
  * Les postes de la ligne, de gauche à droite à l'écran.
  *
  * Rennes est à gauche (à l'est de la ligne), Châteaubriant à droite. Les
- * circulations qui vont vers la droite sont de sens impair, les autres de sens
- * pair (voir `sensDeParite`).
+ * circulations qui vont vers la droite (vers Châteaubriant) sont de sens pair,
+ * les autres (vers Rennes) de sens impair (voir `sensDeParite`).
  */
 export const LIGNE: readonly PosteDef[] = [
   { code: 'REN', nom: 'Rennes', temporaire: false, origine: true },
@@ -221,8 +221,8 @@ export function maintenanceProche(l: Ligne, i: number, cote: Sens): number | nul
 }
 
 /**
- * Sens de circulation d'un numéro de train : les numéros impairs vont vers la
- * droite de l'écran, les pairs vers la gauche. Le suffixe « /O » signale un
+ * Sens de circulation d'un numéro de train : les numéros pairs vont vers la
+ * droite de l'écran, les impairs vers la gauche. Le suffixe « /O » signale un
  * numéro dont la parité n'est pas celle du sens (article 5.2) : on ne conclut
  * alors rien.
  */
@@ -230,5 +230,5 @@ export function sensDeParite(numero: string): Sens | null {
   if (numero.endsWith('/O')) return null;
   const chiffre = [...numero].reverse().find((c) => c >= '0' && c <= '9');
   if (chiffre == null) return null;
-  return Number(chiffre) % 2 === 1 ? 'droite' : 'gauche';
+  return Number(chiffre) % 2 === 1 ? 'gauche' : 'droite';
 }

@@ -312,7 +312,7 @@ function Demi({
 }
 
 function FenetreTrain({ train }: { train: TrainCanton | undefined }) {
-  const couleur = train?.vers === 'droite' ? SENS_IMPAIR : SENS_PAIR;
+  const couleur = train?.vers === 'droite' ? SENS_PAIR : SENS_IMPAIR;
   const numero = train ? `${train.numero}${train.cle ? '+' : ''}` : '';
   return (
     <div
